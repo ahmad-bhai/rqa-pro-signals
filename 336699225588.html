@@ -6,9 +6,12 @@
 <meta name="theme-color" content="#09090b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>RQA ADMIN CONTROL</title>
+<title>RQA BOT</title>
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="shortcut icon" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<meta property="og:image" content="logo.png">
+<meta name="twitter:image" content="logo.png">
 <script>
 (function(){var d=matchMedia('(prefers-color-scheme: dark)').matches,r=document.documentElement;
 r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';
@@ -21,296 +24,440 @@ document.querySelector('meta[name=theme-color]').content=d?'#09090b':'#faf6ef';}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
-body{min-height:100dvh;background-image:radial-gradient(circle at 10% 0%,color-mix(in srgb,var(--orange) 14%,transparent),transparent 40%),radial-gradient(circle at 95% 90%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 40%);background-attachment:fixed;padding:0 16px calc(env(safe-area-inset-bottom) + 32px)}
+body{min-height:100dvh;background-image:radial-gradient(circle at 10% 0%,color-mix(in srgb,var(--orange) 14%,transparent),transparent 40%),radial-gradient(circle at 95% 90%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 40%);background-attachment:fixed}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .logo{border-radius:50%;background:url(logo.png) center/cover,var(--fill);border:2px solid var(--gold);flex:none}
+.scr{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);background:var(--bg)}
+.col{margin:auto;width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.ttl{font-size:24px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+.sub{font-size:14px;color:var(--sub)}
+.pulse{animation:glow 2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 22px color-mix(in srgb,var(--gold) 35%,transparent)}50%{box-shadow:0 0 50px color-mix(in srgb,var(--orange) 60%,transparent);transform:scale(1.04)}}
+.lbw{width:220px;height:6px;border-radius:9px;background:var(--fill);overflow:hidden}
+.lb{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--orange),var(--gold2));transition:width .4s}
+.grp{background:var(--card);border-radius:22px;overflow:hidden;width:100%;text-align:left;border:.5px solid var(--sep)}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;text-align:left;transition:background .15s}
+.row+.row{border-top:.5px solid var(--sep)}
+button.row:active{background:var(--fill)}
+.bub{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:19px;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);flex:none}
+.rt{flex:1;min-width:0}.rt small{display:block;font-size:12px;color:var(--sub)}.rt b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{font-size:15px;color:var(--sub)}
+.cta{width:100%;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--gold));color:#09090b;font-size:16px;font-weight:800;letter-spacing:.8px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 22px color-mix(in srgb,var(--orange) 35%,transparent);transition:transform .2s var(--spring),opacity .2s}
+.cta:active{transform:scale(.97)}.cta:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.cta .ic{font-size:19px}
+.idn{font-size:19px;font-weight:700;letter-spacing:2.5px;color:var(--gold);word-break:break-all;line-height:1.5;user-select:all;font-variant-numeric:tabular-nums}
+.idl{font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+.ok{min-height:18px;font-size:13px;font-weight:600;color:var(--up)}
+.pend{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--sub);padding:14px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--gold) 25%,transparent);border-top-color:var(--gold);animation:sp .9s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cl{font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase;align-self:flex-start;padding-left:6px}
+.tg .bub{color:#229ed9;background:rgba(34,158,217,.14)}
+.note{font-size:12px;color:var(--sub);line-height:1.5}
+.pop{animation:pop .6s var(--spring)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
 
-/* Layout */
-.wrap{max-width:1100px;margin:0 auto}
-.hdr{position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(env(safe-area-inset-top) + 14px) 20px 14px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-bottom:.5px solid var(--sep)}
-.hdr-left{display:flex;align-items:center;gap:12px}
-.hdr .logo{width:42px;height:42px}.hdr .rt b{font-size:18px;font-weight:800;letter-spacing:1.2px;color:var(--gold)}
+/* upload dropzone */
+.dz{border:1.5px dashed var(--line);background:var(--fill);border-radius:16px;padding:16px;margin:12px 16px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;cursor:pointer;transition:.2s;min-height:132px;position:relative;overflow:hidden}
+.dz.drag{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);transform:scale(.99)}
+.dz img{max-width:100%;max-height:165px;border-radius:12px;object-fit:contain;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.dz-t{font-size:14px;font-weight:700;color:var(--text)}
+.dz-s{font-size:12px;color:var(--sub)}
+.dz-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px 12px;font-size:12px;color:var(--sub)}
+.rm-btn{font-size:12px;font-weight:700;color:var(--down);padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--down) 12%,transparent)}
+
+/* app */
+#app{max-width:430px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 32px)}
+.hdr{position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:12px;background:var(--glass);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-bottom:.5px solid var(--sep)}
+.hdr .logo{width:44px;height:44px}.hdr .rt b{font-size:18px;font-weight:800;letter-spacing:1.2px;color:var(--gold)}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--up);padding:6px 11px;border-radius:99px;background:color-mix(in srgb,var(--up) 14%,transparent)}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--up);animation:bl 1.2s infinite}
 @keyframes bl{50%{opacity:.3}}
+.stack{display:flex;flex-direction:column;gap:14px;padding-top:16px}
+.stack>*{animation:rise .6s var(--spring) both}.stack>*:nth-child(2){animation-delay:.06s}.stack>*:nth-child(3){animation-delay:.12s}.stack>*:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.sig{padding:18px 16px;--c:var(--gold)}
+.sig[data-d=UP]{--c:var(--up)}.sig[data-d=DOWN]{--c:var(--down)}
+.sg1{display:flex;align-items:center;gap:12px}
+.sgi{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:25px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);transition:.4s}
+.sgd{padding:9px 14px;border-radius:12px;font-size:16px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);white-space:nowrap;transition:.4s}
+.bar{height:7px;border-radius:9px;background:var(--fill);overflow:hidden;margin:18px 0 12px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--c);transition:width .25s linear}
+.cnt{text-align:center;font-size:42px;font-weight:800;letter-spacing:1px;color:var(--c);font-variant-numeric:tabular-nums;transition:color .4s}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sb{background:var(--card);border-radius:18px;padding:14px 8px;text-align:center;border:.5px solid var(--sep)}
+.sb b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.sb span{font-size:11px;color:var(--sub);letter-spacing:.5px}
+.sec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;padding:2px 6px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.dh em{font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--gold);color:#09090b}
+.hi{--c:var(--up);animation:rise .4s var(--spring) both}.hi.DOWN{--c:var(--down)}
+.hi .bub{color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.hi .rt b{font-size:15px}.hd{font-size:13px;font-weight:700;color:var(--gold)}
+.empty{padding:32px 16px;text-align:center;color:var(--sub);font-size:14px}.empty .ic{font-size:34px;margin:0 auto 10px;opacity:.5}
 
-.stack{display:flex;flex-direction:column;gap:16px;padding-top:20px}
-.card{background:var(--card);border-radius:22px;border:.5px solid var(--sep);padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.card-title{font-size:14px;font-weight:700;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-
-/* Form */
-.form-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
-.key-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
-@media(max-width:768px){.form-grid,.key-grid{grid-template-columns:1fr}}
-.inp-group{display:flex;flex-direction:column;gap:6px}
-.inp-group label{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.inp{width:100%;padding:13px 16px;border-radius:14px;background:var(--fill);border:1px solid var(--sep);color:var(--text);font:inherit;font-size:15px;outline:0;transition:border-color .2s}
-.inp:focus{border-color:var(--gold)}
-.cta{padding:14px 22px;border-radius:14px;background:linear-gradient(135deg,var(--orange),var(--gold));color:#09090b;font-size:15px;font-weight:800;letter-spacing:.8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 22px color-mix(in srgb,var(--orange) 35%,transparent);transition:transform .2s var(--spring)}
-.cta:active{transform:scale(.97)}
-
-/* Users Table & Cards */
-.user-list{display:flex;flex-direction:column;gap:12px}
-.user-item{background:var(--row);border:1px solid var(--sep);border-radius:16px;padding:16px;display:grid;grid-template-columns:2fr 2fr 3fr auto;gap:16px;align-items:center;transition:all .2s}
-@media(max-width:900px){.user-item{grid-template-columns:1fr;gap:12px}}
-.u-info b{font-size:16px;display:block;color:var(--text)}
-.u-info small{font-family:monospace;color:var(--sub);font-size:12px;word-break:break-all}
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase}
-.badge.active{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up);border:1px solid color-mix(in srgb,var(--up) 30%,transparent)}
-.badge.locked{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down);border:1px solid color-mix(in srgb,var(--down) 30%,transparent)}
-
-.telemetry-box{background:var(--fill);border-radius:12px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--sep)}
-.tele-row{display:flex;justify-content:space-between;gap:8px}
-.tele-label{color:var(--sub)}
-.tele-val{font-weight:600;color:var(--text);text-align:right}
-
-.u-actions{display:flex;gap:8px;align-items:center}
-.btn-sm{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
-.btn-edit{background:color-mix(in srgb,var(--gold) 15%,transparent);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
-.btn-del{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down);border:1px solid color-mix(in srgb,var(--down) 30%,transparent)}
-
-/* Modal */
-.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:20px}
-.mc{width:100%;max-width:420px;background:var(--card);border:1.5px solid var(--gold);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,0.5)}
-.mc h3{font-size:18px;font-weight:800;color:var(--gold)}
-
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);z-index:99;max-width:min(390px,92vw);padding:12px 20px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;font-weight:600;transform:translate(-50%,-150%);transition:transform .5s var(--spring)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0);transition:background .35s,backdrop-filter .35s;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+.ov.open{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ov.mid{align-items:center;padding:20px}
+.sheet{width:100%;max-width:430px;height:62dvh;background:var(--sheet);border-radius:30px 30px 0 0;transform:translateY(100%);transition:transform .5s var(--spring);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.ov.open .sheet{transform:none}.sheet.drag{transition:none}
+.sh{padding:8px 16px 4px;touch-action:none}.grab{width:38px;height:5px;border-radius:3px;background:var(--fill);margin:0 auto 12px}
+.shh{display:flex;justify-content:space-between;align-items:center}.shh b{font-size:20px}.shh button{color:var(--gold);font-weight:700;font-size:17px}
+.lst{flex:1;overflow-y:auto;padding:12px 16px 20px;overscroll-behavior:contain}
+.blk{background:var(--row);border-radius:16px;overflow:hidden}
+.pr .ck{font-size:20px;color:var(--gold);opacity:0;transform:scale(.4);transition:.35s var(--spring)}.pr.sel .ck{opacity:1;transform:none}
+.pr{animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*22ms)}
+.mc{width:100%;max-width:340px;background:var(--card);border:1.5px solid var(--gold);border-radius:26px;padding:26px 22px;text-align:center;transform:scale(.9);opacity:0;transition:.4s var(--spring)}
+.ov.open .mc{transform:none;opacity:1}
+.mc h3{font-size:15px;font-weight:800;letter-spacing:2px;color:var(--gold);margin:8px 0}
+.big{font-size:34px;font-weight:800;margin:8px 0;color:var(--c,var(--text))}
+.mi{width:64px;height:64px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:32px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);z-index:99;max-width:min(390px,92vw);padding:12px 20px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:15px;font-weight:600;transform:translate(-50%,-150%);transition:transform .5s var(--spring)}
 .toast.show{transform:translate(-50%,0)}
-.empty{padding:40px;text-align:center;color:var(--sub)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-    <header class="hdr">
-        <div class="hdr-left">
-            <div class="logo" style="width:40px;height:40px"></div>
-            <div class="rt"><b>RQA ADMIN</b><small style="display:block;font-size:11px;color:var(--sub)">Control Center</small></div>
+<div id="load" class="scr"><div class="col">
+  <div class="logo pulse" style="width:92px;height:92px"></div>
+  <div class="ttl">RQA BOT</div>
+  <div class="lbw"><div class="lb" id="lb"></div></div>
+  <div class="sub" id="ls">Loading...</div>
+</div></div>
+
+<div id="lock" class="scr" hidden><div class="col">
+  <div class="logo pulse" id="lockLogo" style="width:104px;height:104px"></div>
+  <div class="ttl" id="lockT">LOCKED</div>
+  <div class="sub" id="lockS"><span style="display:inline-flex;gap:6px;align-items:center"><i data-ic="lock"></i>Contact admin to unlock</span></div>
+  <div class="grp" style="text-align:center;padding:20px">
+    <div class="idl">Your Device ID</div>
+    <div class="idn" id="devId" style="margin:10px 0 14px">--</div>
+    <button class="cta" id="copyBtn" type="button"><i data-ic="copy"></i>COPY ID & SEND TO ADMIN</button>
+    <div class="ok" id="copyOk" style="margin-top:8px"></div>
+  </div>
+  <div class="grp pend" id="pend"><div class="spin"></div>Waiting for admin approval...</div>
+  <div class="cl">Contact for approval</div>
+  <div class="grp">
+    <a class="row" href="https://rqa-contacts-pro.vercel.app/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="bub"><i data-ic="chat"></i></span><span class="rt"><b>Contact Admin</b><small>@RQA_OFFICIAL</small></span><i class="ic chev" data-ic="chev"></i></a>
+    <a class="row tg" href="https://rqa-contacts-pro.vercel.app/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="bub"><i data-ic="send"></i></span><span class="rt"><b>Join Telegram Channel</b><small>Official updates</small></span><i data-ic="chev" class="chev"></i></a>
+  </div>
+  <p class="note">Your device ID and in-app activity are shared with the admin for approval and support.</p>
+</div></div>
+
+<main id="app" hidden>
+  <header class="hdr">
+    <div class="logo" style="width:44px;height:44px"></div>
+    <div class="rt"><b>RQA BOT</b><small>Chart Vision Bot</small></div>
+    <div class="live"><i></i>ONLINE</div>
+  </header>
+  <div class="stack">
+    <div>
+      <section class="grp">
+        <div class="dz" id="dz">
+          <input type="file" id="fileIn" accept="image/*" hidden>
+          <div id="dzEmpty" style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <span class="bub" style="width:42px;height:42px;font-size:22px"><i data-ic="img"></i></span>
+            <div class="dz-t">Upload Chart Screenshot</div>
+            <div class="dz-s">Click, Drag & Drop, or Paste (Ctrl+V)</div>
+          </div>
+          <img id="dzImg" alt="Chart preview" hidden>
         </div>
-        <div class="live"><i></i>CONNECTED</div>
-    </header>
-
-    <div class="stack">
-        <!-- Signal Key Manager Card -->
-        <section class="card">
-            <div class="card-title">Bot Configuration (Signal Key Manager)</div>
-            <div class="key-grid">
-                <div class="inp-group">
-                    <label>Active Signal Key</label>
-                    <input type="text" id="signalKeyInput" class="inp" placeholder="Loading current signal key...">
-                </div>
-                <button class="cta" onclick="saveSignalKey()"><i class="ic" data-ic="bolt"></i>UPDATE KEY</button>
-            </div>
-        </section>
-
-        <!-- Add User Card -->
-        <section class="card">
-            <div class="card-title">Register & Activate Device</div>
-            <div class="form-grid">
-                <div class="inp-group">
-                    <label>Unique 20-Digit ID</label>
-                    <input type="text" id="newUserId" class="inp" maxlength="20" placeholder="e.g. 12345678901234567890">
-                </div>
-                <div class="inp-group">
-                    <label>User / Client Name</label>
-                    <input type="text" id="newUserName" class="inp" placeholder="e.g. Name">
-                </div>
-                <button class="cta" onclick="addUser()"><i class="ic" data-ic="bolt"></i>ADD & ACTIVATE</button>
-            </div>
-        </section>
-
-        <!-- Users & Full Telemetry List -->
-        <section class="card">
-            <div class="card-title">Registered Users & Live Telemetry Monitor</div>
-            <div class="user-list" id="userList">
-                <div class="empty">Loading users & telemetry data...</div>
-            </div>
-        </section>
+        <div class="dz-bar">
+          <span id="dzMeta">No image selected</span>
+          <button type="button" class="rm-btn" id="dzRm" hidden>Remove</button>
+        </div>
+        <button class="row" id="timeRow" type="button" style="border-top:.5px solid var(--sep)"><span class="bub"><i data-ic="clock"></i></span><span class="rt"><small>Candle / Trade Time</small><b id="timeV">Select time</b></span><i data-ic="chev" class="chev"></i></button>
+      </section>
+      <button class="cta" id="go" type="button" style="margin-top:12px"><i data-ic="bolt"></i>ANALYZE CHART & GET SIGNAL</button>
     </div>
-</div>
-
-<!-- Edit Modal -->
-<div class="ov" id="editModal" hidden>
-    <div class="mc">
-        <h3>Edit User Details</h3>
-        <input type="hidden" id="editKey">
-        <div class="inp-group">
-            <label>Device ID</label>
-            <input type="text" id="editId" class="inp">
-        </div>
-        <div class="inp-group">
-            <label>User Name</label>
-            <input type="text" id="editName" class="inp">
-        </div>
-        <div style="display:flex;gap:10px;margin-top:10px">
-            <button class="cta" style="flex:1" onclick="saveEdit()">Save Changes</button>
-            <button class="btn-sm btn-del" style="padding:0 20px" onclick="$('editModal').hidden=true">Cancel</button>
-        </div>
+    <section class="grp sig" id="sig">
+      <div class="sg1">
+        <div class="sgi" id="sgi"><i data-ic="chart"></i></div>
+        <div class="rt"><b id="sgP">Upload chart & time</b><small id="sgM">Waiting for signal...</small></div>
+        <div class="sgd" id="sgD">—</div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="cnt" id="cnt">--:--</div>
+    </section>
+    <div class="st">
+      <div class="sb"><b id="sT">0</b><span>TOTAL</span></div>
+      <div class="sb"><b id="sU" style="color:var(--up)">0</b><span>CALL ↑</span></div>
+      <div class="sb"><b id="sD" style="color:var(--down)">0</b><span>PUT ↓</span></div>
     </div>
-</div>
+    <div class="sec">Signal history</div>
+    <div id="hist"></div>
+  </div>
+</main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog">
+  <div class="sh" id="sh"><div class="grab"></div><div class="shh"><b>Select time</b><button id="shX" type="button">Done</button></div></div>
+  <div class="lst" id="lst"></div>
+</div></div>
+
+<div class="ov mid" id="pop" hidden><div class="mc">
+  <div id="pLoad"><div class="spin" style="width:38px;height:38px;margin:4px auto 12px"></div><h3>ANALYZING CHART...</h3><p class="sub">Scanning candlestick structure</p></div>
+  <div id="pRes" hidden>
+    <div class="mi" id="pI"></div><h3>NEW SIGNAL</h3>
+    <div class="big" id="pD">CALL</div>
+    <div style="font-weight:700" id="pN">---</div><p class="sub" id="pT" style="margin:4px 0 18px">Duration</p>
+    <button class="cta" id="pOk" type="button"><i data-ic="check"></i>GOT IT</button>
+  </div>
+</div></div>
 
 <script>
+(()=>{
 const $=id=>document.getElementById(id);
-const FIREBASE_ROOT = "https://rqa-bot-admin-default-rtdb.firebaseio.com";
-const FIREBASE_DB = `${FIREBASE_ROOT}/user`;
-const SIGNAL_KEY_URL = `${FIREBASE_ROOT}/setting/signalKey.json`;
-const API_URL = "r?id=";
+const ls={g:k=>{try{return localStorage.getItem(k)}catch{return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},d:k=>{try{localStorage.removeItem(k)}catch{}}};
+const API="https://rqa-pro-signals.vercel.app/r";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
+/* icons */
 const IC={
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ chat:'<path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.8-5A8 8 0 1121 12z"/>',
+ send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
- edit:'<path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>',
- trash:'<path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>',
- check:'<path d="M5 12.5l4.5 4.5L19 7"/>'
+ chart:'<path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/>',
+ up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+ down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/>'
 };
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24">${IC[n]||""}</svg>`;
 document.querySelectorAll("i[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));
 
-const toast=(m)=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)};
+const TIMES=[["5 Sec",5,"5S"],["10 Sec",10,"10S"],["15 Sec",15,"15S"],["30 Sec",30,"30S"],["1 Min",60,"1M"],["2 Min",120,"2M"],["5 Min",300,"5M"],["10 Min",600,"10M"]].map(([l,v,code])=>({l,v,code}));
 
-/* ---------- Signal Key Management ---------- */
-async function loadSignalKey(){
-    try{
-        const r=await fetch(SIGNAL_KEY_URL);
-        const val=await r.json();
-        $('signalKeyInput').value = val ? String(val) : "Ahmad Bhai0";
-    }catch(e){
-        $('signalKeyInput').value = "Ahmad Bhai0";
-    }
+/* device id */
+function devId(){let id=ls.g("rqa_device_id");if(!id||!/^\d{20}$/.test(id)){id="";for(let i=0;i<20;i++)id+=Math.floor(Math.random()*10);ls.s("rqa_device_id",id)}return id}
+const ID=devId();
+
+let unlocked=false,activity="Starting",selFile=null,selTime=null,pending=null,tT=null,cdT=null;
+let up=0,down=0,hist=[];
+
+const toast=(()=>{let t;return m=>{const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(t);t=setTimeout(()=>e.classList.remove("show"),3200)}})();
+
+/* telemetry */
+function sendTele(){
+ const p={status:unlocked?"Unlocked":"Locked Screen",activity,pair:selFile?"Chart Screenshot":"None",time:selTime?selTime.l:"None",lastSignal:pending?`${pending.pair} (${pending.dir})`:"None"};
+ fetch(`${API}?id=${ID}&telemetry=${encodeURIComponent(JSON.stringify(p))}`,{keepalive:true}).catch(()=>{});
+}
+function tele(a){if(a)activity=a;clearTimeout(tT);tT=setTimeout(sendTele,800)}
+setInterval(sendTele,30000);
+
+/* approval */
+async function approved(){
+ try{
+  const r=await fetch(`${API}?id=${ID}&t=${Date.now()}`,{cache:"no-store"});
+  if(!r.ok)return null;
+  const txt=(await r.text()).trim();
+  if(txt==="R")return true;
+  if(txt==="N")return false;
+  return null;
+ }catch{return null}
 }
 
-async function saveSignalKey(){
-    const keyVal=$('signalKeyInput').value.trim();
-    if(!keyVal){toast('⚠️ Signal key cannot be empty');return;}
+$("copyBtn").onclick=async()=>{
+ const ok=$("copyOk");
+ try{await navigator.clipboard.writeText(ID)}catch{const t=document.createElement("textarea");t.value=ID;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
+ ok.textContent="Copied! Send it to the admin for approval.";setTimeout(()=>ok.textContent="",3000);
+};
 
-    toast('Updating signal key...');
-    try{
-        await fetch(SIGNAL_KEY_URL,{
-            method:'PUT',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify(keyVal)
-        });
-        toast('✅ Signal key updated successfully!');
-    }catch(e){
-        toast('❌ Failed to update signal key');
-    }
+async function boot(){
+ tele("Checking device security");sendTele();
+ const steps=[[15,"Connecting to security node..."],[45,"Generating device key..."],[75,"Checking authorization..."],[100,"Done!"]];
+ for(const[p,m]of steps){$("lb").style.width=p+"%";$("ls").textContent=m;await sleep(200+Math.random()*150)}
+ const a=await approved();
+ if(a===true){showApp(false);watch()}else showLock();
+}
+function showLock(){
+ unlocked=false;tele("Waiting for admin approval");
+ $("load").hidden=true;$("lock").hidden=false;$("devId").textContent=ID;
+ const poll=setInterval(async()=>{
+  if(await approved()!==true){tele("Polling admin status");return}
+  clearInterval(poll);unlocked=true;
+  $("lockLogo").style.borderColor="var(--up)";$("lockT").textContent="ACCESS UNLOCKED!";$("lockT").style.color="var(--up)";
+  $("lockS").textContent="Welcome to RQA BOT";$("pend").hidden=true;tele("Unlocked");
+  await sleep(1200);showApp(true);watch();
+ },4000);
+}
+function watch(){
+ setInterval(async()=>{if(await approved()===false){tele("Access revoked");location.reload()}},8000);
+}
+function showApp(anim){
+ unlocked=true;tele("Inside dashboard");
+ $("load").hidden=true;$("lock").hidden=true;$("app").hidden=false;
+ if(anim)$("app").classList.add("pop");
+ init();
 }
 
-/* ---------- Users & Telemetry Management ---------- */
-async function fetchUsers(){
-    const list=$('userList');
-    try{
-        const r=await fetch(`${FIREBASE_DB}.json`);
-        const data=await r.json();
-        if(!data){
-            list.innerHTML='<div class="empty">No registered users found in database.</div>';
-            return;
-        }
-        list.innerHTML="";
-        Object.keys(data).forEach(key=>{
-            const u=data[key];
-            const tel=u.telemetry||{};
-            
-            const div=document.createElement('div');
-            div.className='user-item';
-            div.innerHTML=`
-                <div class="u-info">
-                    <b>${u.name||'Unnamed User'}</b>
-                    <small>${u.id}</small>
-                    <div style="margin-top:6px"><span class="badge ${u.status==='active'?'active':'locked'}">${u.status||'active'}</span></div>
-                </div>
-                <div class="telemetry-box">
-                    <div class="tele-row"><span class="tele-label">Status:</span><span class="tele-val">${tel.status||'Offline'}</span></div>
-                    <div class="tele-row"><span class="tele-label">Activity:</span><span class="tele-val" style="color:var(--gold)">${tel.activity||'Idle'}</span></div>
-                    <div class="tele-row"><span class="tele-label">Pair / Time:</span><span class="tele-val">${tel.pair||'None'} (${tel.time||'None'})</span></div>
-                    <div class="tele-row"><span class="tele-label">Last Signal:</span><span class="tele-val">${tel.lastSignal||'None'}</span></div>
-                    <div class="tele-row"><span class="tele-label">IP / Device:</span><span class="tele-val" style="font-size:11px">${u.lastIp||'N/A'} | ${u.lastDevice||'Unknown'}</span></div>
-                </div>
-                <div class="telemetry-box" style="max-height:110px;overflow-y:auto">
-                    <div style="font-weight:700;margin-bottom:4px;color:var(--gold);font-size:11px">Recent Access Logs</div>
-                    ${u.logs && (Array.isArray(u.logs)?u.logs:Object.values(u.logs)).length ? (Array.isArray(u.logs)?u.logs:Object.values(u.logs)).slice(0,3).map(l=>`<div style="font-size:11px;color:var(--sub);border-bottom:1px solid var(--sep);padding:2px 0">${l.date||''} ${l.time||''} - ${l.ip||''}</div>`).join('') : '<div style="color:var(--sub);font-size:11px">No logs recorded yet</div>'}
-                </div>
-                <div class="u-actions">
-                    <button class="btn-sm btn-edit" onclick="openEdit('${key}','${u.id}','${u.name||''}')">${ic('edit')} Edit</button>
-                    <button class="btn-sm btn-del" onclick="deleteUser('${key}')">${ic('trash')} Delete</button>
-                </div>
-            `;
-            list.appendChild(div);
-        });
-    }catch(err){
-        list.innerHTML='<div class="empty" style="color:var(--down)">Failed to load data from Firebase. Check connection.</div>';
-    }
+/* chart upload handlers */
+const dz=$("dz"),fileIn=$("fileIn"),dzEmpty=$("dzEmpty"),dzImg=$("dzImg"),dzMeta=$("dzMeta"),dzRm=$("dzRm");
+function setFile(f){
+ if(!f||!f.type.startsWith("image/"))return toast("Please upload a valid image file");
+ selFile=f;
+ dzImg.src=URL.createObjectURL(f);
+ dzImg.hidden=false;dzEmpty.hidden=true;dzRm.hidden=false;
+ dzMeta.textContent=`${f.name||"chart.png"} (${Math.max(1,Math.round(f.size/1024))} KB)`;
+ if(!ls.g("rqa_active_trade"))idle();
+ tele("Chart uploaded");
+}
+dz.onclick=()=>fileIn.click();
+fileIn.onchange=()=>setFile(fileIn.files[0]);
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag")}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag")}));
+dz.addEventListener("drop",e=>setFile(e.dataTransfer.files[0]));
+window.addEventListener("paste",e=>{
+ const item=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));
+ if(item)setFile(item.getAsFile());
+});
+dzRm.onclick=e=>{
+ e.stopPropagation();selFile=null;fileIn.value="";
+ dzImg.hidden=true;dzEmpty.hidden=false;dzRm.hidden=true;
+ dzMeta.textContent="No image selected";
+ if(!ls.g("rqa_active_trade"))idle();
+};
+function toDataUrl(file){
+ return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
 }
 
-async function addUser(){
-    const id=$('newUserId').value.trim();
-    const name=$('newUserName').value.trim();
-    if(!id || id.length!==20){toast('⚠️ Enter a valid 20-digit device ID');return;}
-    if(!name){toast('⚠️ Enter user name');return;}
+/* time selection sheet */
+const ov=$("ov"),sheet=$("sheet"),lst=$("lst");
+function openSheet(){renderList();ov.hidden=false;void ov.offsetWidth;ov.classList.add("open")}
+function closeSheet(){ov.classList.remove("open");sheet.style.transform="";setTimeout(()=>{if(!ov.classList.contains("open"))ov.hidden=true},400)}
+function renderList(){
+ lst.innerHTML="";let i=0;const blk=document.createElement("div");blk.className="blk";
+ TIMES.forEach(t=>{
+  const b=document.createElement("button");b.type="button";b.className="row pr"+(selTime&&selTime.l===t.l?" sel":"");b.style.setProperty("--i",Math.min(i++,12));
+  b.innerHTML=`<span class="bub">${ic("clock")}</span><span class="rt"><b></b></span><span class="ck">${ic("check")}</span>`;
+  b.querySelector("b").textContent=t.l;
+  b.onclick=()=>{pickTime(t);setTimeout(closeSheet,200)};
+  blk.appendChild(b);
+ });
+ lst.appendChild(blk);
+}
+$("timeRow").onclick=openSheet;
+$("shX").onclick=closeSheet;ov.onclick=e=>{if(e.target===ov)closeSheet()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)closeSheet()});
+(()=>{let y0=null;const h=$("sh");
+ h.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;sheet.classList.add("drag")},{passive:true});
+ h.addEventListener("touchmove",e=>{if(y0!==null)sheet.style.transform=`translateY(${Math.max(0,e.touches[0].clientY-y0)}px)`},{passive:true});
+ h.addEventListener("touchend",e=>{if(y0===null)return;const d=e.changedTouches[0].clientY-y0;y0=null;sheet.classList.remove("drag");d>110?closeSheet():sheet.style.transform=""});
+})();
 
-    toast('Activating user...');
-    try{
-        await fetch(`${FIREBASE_DB}.json`,{
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({id,name,status:'active',logs:[],telemetry:{activity:'Admin Activated',status:'Unlocked'}})
-        });
-        fetch(`${API_URL}${id}`).catch(()=>{});
-        toast('✅ User successfully added & activated!');
-        $('newUserId').value='';
-        $('newUserName').value='';
-        fetchUsers();
-    }catch(e){
-        toast('❌ Failed to add user');
-    }
+function pickTime(t){selTime=t;ls.s("rqa_time",t.l);$("timeV").textContent=t.l;if(!ls.g("rqa_active_trade"))idle();tele("Selected time: "+t.l)}
+
+/* signal flow (Base64 JSON POST) */
+const pop=$("pop");
+function popOpen(){pop.hidden=false;void pop.offsetWidth;pop.classList.add("open")}
+function popClose(){pop.classList.remove("open");setTimeout(()=>{if(!pop.classList.contains("open"))pop.hidden=true},350)}
+
+$("go").onclick=async()=>{
+ if(!selFile)return toast("Upload a chart screenshot first");
+ if(!selTime)return toast("Select a candle / trade time first");
+ if(ls.g("rqa_active_trade"))return toast("A trade is already running");
+ tele(`Analyzing chart (${selTime.l})`);
+ $("pLoad").hidden=false;$("pRes").hidden=true;popOpen();
+ const c=new AbortController(),to=setTimeout(()=>c.abort(),18000);
+ try{
+  const b64=await toDataUrl(selFile);
+  const r=await fetch(`${API}?action=signal&id=${ID}`,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({ct:selTime.code,tt:selTime.code,chart:b64}),
+   signal:c.signal,
+   cache:"no-store"
+  });
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||(j.status&&j.status!=="success"&&!j.data))throw new Error(j.message||"Signal unavailable");
+  const d=j.data||j,s=String(d.signal||"BUY").toUpperCase();
+  const dir=/SELL|PUT|DOWN/.test(s)?"DOWN":"UP";
+  pending={dir,duration:selTime.v,pair:"Chart Vision",tl:selTime.l,type:String(d.reason||"Screenshot Analysis"),accuracy:String(d.accuracy||"80%")};
+  const res=$("pRes");res.style.setProperty("--c",dir==="UP"?"var(--up)":"var(--down)");
+  $("pI").innerHTML=ic(dir==="UP"?"up":"down");$("pD").textContent=dir==="UP"?"↑ CALL":"↓ PUT";
+  $("pN").textContent=pending.pair+(pending.accuracy?` (${pending.accuracy})`:"");$("pT").textContent="Duration: "+pending.tl;
+  $("pLoad").hidden=true;res.hidden=false;tele(`Signal received: Chart -> ${dir}`);
+ }catch(e){popClose();toast(e.name==="AbortError"?"Request timed out. Try again.":e.message)}
+ finally{clearTimeout(to)}
+};
+$("pOk").onclick=()=>{
+ popClose();if(!pending)return;
+ const sigToRun=pending;pending=null;
+ sigToRun.dir==="UP"?up++:down++;addHist(sigToRun);stats();
+ toast(`${sigToRun.pair} — ${sigToRun.dir==="UP"?"↑ CALL":"↓ PUT"}`);
+ const end=Date.now()+sigToRun.duration*1000;
+ ls.s("rqa_active_trade",JSON.stringify({...sigToRun,endTime:end}));
+ tele(`Running trade: Chart (${sigToRun.dir})`);
+ paintSig(sigToRun);countdown(end,sigToRun.duration);
+};
+
+function idle(){
+ ls.d("rqa_active_trade");$("go").disabled=false;
+ $("sig").dataset.d="";$("sgP").textContent=selFile?"Chart ready":"Upload chart & time";$("sgM").textContent="Waiting for signal...";
+ $("sgD").textContent="—";$("sgi").innerHTML=ic("chart");$("cnt").textContent="--:--";$("bar").style.width="0%";
+ clearInterval(cdT);cdT=null;
+}
+function paintSig(s){
+ $("go").disabled=true;$("sig").dataset.d=s.dir;$("sgP").textContent=s.pair;
+ $("sgM").textContent=s.tl+" • "+(s.accuracy?"Acc: "+s.accuracy:s.type);
+ $("sgD").textContent=s.dir==="UP"?"↑ CALL":"↓ PUT";$("sgi").innerHTML=ic(s.dir==="UP"?"up":"down");
+ const c=$("sig");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+}
+function countdown(end,total){
+ clearInterval(cdT);
+ const f=()=>{
+  const ms=end-Date.now(),s=Math.max(0,Math.ceil(ms/1000));
+  $("cnt").textContent=s>=60?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):s+"s";
+  $("bar").style.width=Math.max(0,ms/(total*1000)*100)+"%";
+  if(ms<=0){clearInterval(cdT);cdT=null;tele("Trade finished");idle()}
+ };
+ f();if(end>Date.now())cdT=setInterval(f,250);
+}
+function restore(){
+ const raw=ls.g("rqa_active_trade");if(!raw)return;
+ try{const t=JSON.parse(raw);if(t.endTime>Date.now()){paintSig(t);countdown(t.endTime,t.duration)}else idle()}catch{idle()}
 }
 
-async function deleteUser(key){
-    if(!confirm('Are you sure you want to delete this user?'))return;
-    toast('Deleting user...');
-    try{
-        await fetch(`${FIREBASE_DB}/${key}.json`,{method:'DELETE'});
-        toast('🗑️ User deleted successfully');
-        fetchUsers();
-    }catch(e){
-        toast('❌ Delete failed');
-    }
+/* history + stats */
+function addHist(s){hist.unshift({...s,at:Date.now()});hist=hist.slice(0,50);ls.s("rqa_history",JSON.stringify(hist));renderHist()}
+function stats(){$("sT").textContent=up+down;$("sU").textContent=up;$("sD").textContent=down}
+function renderHist(){
+ const box=$("hist");box.innerHTML="";
+ if(!hist.length){box.innerHTML=`<div class="grp empty">${ic("chart")}No signals yet. Upload a chart & time.</div>`;return}
+ const g={};hist.forEach(s=>{const k=new Date(s.at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});(g[k]=g[k]||[]).push(s)});
+ Object.keys(g).forEach(k=>{
+  const h=document.createElement("div");h.className="dh";const a=document.createElement("span");a.textContent=k;const b=document.createElement("em");b.textContent=g[k].length+" TRADES";h.append(a,b);box.appendChild(h);
+  const grp=document.createElement("div");grp.className="grp";
+  g[k].forEach(s=>{
+   const r=document.createElement("div");r.className="row hi "+s.dir;
+   r.innerHTML=`<span class="bub">${ic(s.dir==="UP"?"up":"down")}</span><span class="rt"><b></b><small></small></span><span class="hd"></span>`;
+   r.querySelector("b").textContent=(s.dir==="UP"?"↑ CALL · ":"↓ PUT · ")+s.pair;
+   r.querySelector("small").textContent=new Date(s.at).toLocaleTimeString()+" • "+(s.accuracy?"Acc: "+s.accuracy:s.type);
+   r.querySelector(".hd").textContent=s.tl;grp.appendChild(r);
+  });box.appendChild(grp);
+ });
 }
 
-function openEdit(key,id,name){
-    $('editKey').value=key;
-    $('editId').value=id;
-    $('editName').value=name;
-    $('editModal').hidden=false;
+function init(){
+ const t=ls.g("rqa_time");
+ const ft=TIMES.find(x=>x.l===t);
+ if(ft){selTime=ft;$("timeV").textContent=ft.l}
+ try{hist=JSON.parse(ls.g("rqa_history")||"[]")}catch{hist=[]}
+ if(!Array.isArray(hist))hist=[];
+ up=hist.filter(x=>x.dir==="UP").length;down=hist.filter(x=>x.dir==="DOWN").length;
+ stats();renderHist();idle();restore();
 }
 
-async function saveEdit(){
-    const key=$('editKey').value;
-    const id=$('editId').value.trim();
-    const name=$('editName').value.trim();
-    if(!id||!name){toast('⚠️ Fields cannot be empty');return;}
-
-    toast('Updating user...');
-    try{
-        await fetch(`${FIREBASE_DB}/${key}.json`,{
-            method:'PATCH',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({id,name})
-        });
-        $('editModal').hidden=true;
-        toast('✅ Updated successfully');
-        fetchUsers();
-    }catch(e){
-        toast('❌ Update failed');
-    }
-}
-
-// Initialize panel
-loadSignalKey();
-fetchUsers();
-setInterval(fetchUsers, 6000);
+boot();
+})();
 </script>
 </body>
 </html>

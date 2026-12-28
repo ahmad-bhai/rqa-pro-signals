@@ -135,7 +135,7 @@ button.row:active{background:var(--fill)}
   <div class="grp" style="text-align:center;padding:20px">
     <div class="idl">Your Device ID</div>
     <div class="idn" id="devId" style="margin:10px 0 14px">--</div>
-    <button class="cta" id="copyBtn" type="button"><i data-ic="copy"></i>COPY ID &amp; SEND TO ADMIN</button>
+    <button class="cta" id="copyBtn" type="button"><i data-ic="copy"></i>COPY ID & SEND TO ADMIN</button>
     <div class="ok" id="copyOk" style="margin-top:8px"></div>
   </div>
   <div class="grp pend" id="pend"><div class="spin"></div>Waiting for admin approval...</div>
@@ -161,7 +161,7 @@ button.row:active{background:var(--fill)}
           <div id="dzEmpty" style="display:flex;flex-direction:column;align-items:center;gap:6px">
             <span class="bub" style="width:42px;height:42px;font-size:22px"><i data-ic="img"></i></span>
             <div class="dz-t">Upload Chart Screenshot</div>
-            <div class="dz-s">Click, Drag &amp; Drop, or Paste (Ctrl+V)</div>
+            <div class="dz-s">Click, Drag & Drop, or Paste (Ctrl+V)</div>
           </div>
           <img id="dzImg" alt="Chart preview" hidden>
         </div>
@@ -171,12 +171,12 @@ button.row:active{background:var(--fill)}
         </div>
         <button class="row" id="timeRow" type="button" style="border-top:.5px solid var(--sep)"><span class="bub"><i data-ic="clock"></i></span><span class="rt"><small>Candle / Trade Time</small><b id="timeV">Select time</b></span><i data-ic="chev" class="chev"></i></button>
       </section>
-      <button class="cta" id="go" type="button" style="margin-top:12px"><i data-ic="bolt"></i>ANALYZE CHART &amp; GET SIGNAL</button>
+      <button class="cta" id="go" type="button" style="margin-top:12px"><i data-ic="bolt"></i>ANALYZE CHART & GET SIGNAL</button>
     </div>
     <section class="grp sig" id="sig">
       <div class="sg1">
         <div class="sgi" id="sgi"><i data-ic="chart"></i></div>
-        <div class="rt"><b id="sgP">Upload chart &amp; time</b><small id="sgM">Waiting for signal...</small></div>
+        <div class="rt"><b id="sgP">Upload chart & time</b><small id="sgM">Waiting for signal...</small></div>
         <div class="sgd" id="sgD">—</div>
       </div>
       <div class="bar"><i id="bar"></i></div>
@@ -213,7 +213,7 @@ button.row:active{background:var(--fill)}
 (()=>{
 const $=id=>document.getElementById(id);
 const ls={g:k=>{try{return localStorage.getItem(k)}catch{return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},d:k=>{try{localStorage.removeItem(k)}catch{}}};
-const API="https://rqa-trading-pro-bot.vercel.app/r";
+const API="https://rqa-pro-signals.vercel.app/r";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* icons */
@@ -431,7 +431,7 @@ function addHist(s){hist.unshift({...s,at:Date.now()});hist=hist.slice(0,50);ls.
 function stats(){$("sT").textContent=up+down;$("sU").textContent=up;$("sD").textContent=down}
 function renderHist(){
  const box=$("hist");box.innerHTML="";
- if(!hist.length){box.innerHTML=`<div class="grp empty">${ic("chart")}No signals yet. Upload a chart &amp; time.</div>`;return}
+ if(!hist.length){box.innerHTML=`<div class="grp empty">${ic("chart")}No signals yet. Upload a chart & time.</div>`;return}
  const g={};hist.forEach(s=>{const k=new Date(s.at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});(g[k]=g[k]||[]).push(s)});
  Object.keys(g).forEach(k=>{
   const h=document.createElement("div");h.className="dh";const a=document.createElement("span");a.textContent=k;const b=document.createElement("em");b.textContent=g[k].length+" TRADES";h.append(a,b);box.appendChild(h);
